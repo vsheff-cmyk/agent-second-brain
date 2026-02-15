@@ -1,59 +1,66 @@
 ---
 type: monthly
-period: YYYY-MM
-updated: YYYY-MM-DD
+period: 2025-02
+updated: 2025-02-14
 ---
 
-# Monthly Focus
+# Monthly Focus — Февраль 2025
 
 ## Top 3 Priorities
 
-### Priority 1: [Your Top Priority]
-<!-- What MUST happen this month? -->
+### Priority 1: Завершить проект оценки эффективности производства
 
-**Why it matters:** [connection to yearly goal]
+**Why it matters:** Часть Q1 milestone для Goal 1 (АСУП). Первый ИИ-проект на производстве, задаёт фундамент для дальнейшей автоматизации.
 
 **Key Actions:**
-- [ ] Action 1
-- [ ] Action 2
-- [ ] Action 3
+- [ ] Завершить агента для оценки эффективности производства (через Claude)
+- [ ] Завершить модуль подсчёта норм времени
+- [ ] Протестировать на реальных данных минимум 3 участков
+- [ ] Подготовить отчёт с результатами и выводами
+- [ ] Презентовать результаты команде
 
-**Definition of Done:** [clear outcome]
+**Definition of Done:** Агент работает, нормы времени рассчитаны, отчёт готов, команда ознакомлена с результатами
 
 ---
 
-### Priority 2: [Second Priority]
+### Priority 2: MASTER (персональный AI-ассистент) — запуск MVP
 
-**Why it matters:** [connection to yearly goal]
+**Why it matters:** Goal 3 (ИИ-инструменты). Это фундамент для повышения личной эффективности и основа для всех будущих агентов.
 
 **Key Actions:**
-- [ ] Action 1
-- [ ] Action 2
-- [ ] Action 3
+- [ ] Завершить настройку локальной версии MASTER
+- [ ] Заполнить все reference файлы (about, classification, todoist, obsidian)
+- [ ] Настроить интеграцию с существующим Obsidian vault (PARA)
+- [ ] Протестировать workflow: голос → обработка → Todoist + Obsidian
+- [ ] Развернуть на VPS (если будет готов)
 
-**Definition of Done:** [clear outcome]
+**Definition of Done:** MASTER обрабатывает голосовые записи, создаёт задачи в Todoist, сохраняет мысли в Obsidian по PARA-структуре
 
 ---
 
-### Priority 3: [Third Priority]
+### Priority 3: Основы вайбкодинга — старт обучения
 
-**Why it matters:** [connection to yearly goal]
+**Why it matters:** Goal 2 и Personal Growth. Без этого навыка не получится создавать цифровые продукты.
 
 **Key Actions:**
-- [ ] Action 1
-- [ ] Action 2
-- [ ] Action 3
+- [ ] Найти курс/гайд по вайбкодингу для начинающих
+- [ ] Разобраться с базовыми концепциями (что это, как работает, инструменты)
+- [ ] Создать первый простой прототип (любой, даже Hello World)
+- [ ] Изучить примеры использования Claude/Cursor для вайбкодинга
+- [ ] Спланировать прототип первого продукта с помощью MASTER
 
-**Definition of Done:** [clear outcome]
+**Definition of Done:** Понимание основ вайбкодинга, создан первый прототип, есть план для продукта №1
 
 ---
 
 ## NOT Doing This Month
 
-<!-- What are you consciously saying NO to? -->
--
--
--
+<!-- Фокус = сказать НЕТ всему остальному -->
+- ❌ Полноценное ТЗ на АСУП (это март, сначала завершить оценку эффективности)
+- ❌ Разработка второго цифрового продукта (сначала план для первого)
+- ❌ Деплой MASTER на production (достаточно MVP локально + тесты)
+- ❌ Глубокое изучение Docker/DevOps (только базовые команды для деплоя)
+- ❌ Новые участки/оборудование на производстве (фокус на ИИ-проекты)
 
 ---
 
@@ -61,10 +68,10 @@ updated: YYYY-MM-DD
 
 | Week | Progress | Blockers | Adjustments |
 |------|----------|----------|-------------|
-| W1 | | | |
-| W2 | | | |
-| W3 | | | |
-| W4 | | | |
+| W1 (03-09 фев) | MASTER настройка началась | Разбираюсь с ASB структурой | Интервью с Claude для персонализации |
+| W2 (10-16 фев) | | | |
+| W3 (17-23 фев) | | | |
+| W4 (24-28 фев) | | | |
 
 ---
 
