@@ -3,6 +3,7 @@
 import logging
 import os
 import subprocess
+import time
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,8 @@ from d_brain.services.session import SessionStore
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEOUT = 1200  # 20 minutes
+RATE_LIMIT_RETRIES = 3
+RATE_LIMIT_INITIAL_DELAY = 60  # seconds
 
 
 class ClaudeProcessor:
@@ -124,6 +127,48 @@ week: {year}-W{week:02d}
                 moc_path.write_text(content)
                 logger.info("Updated MOC-weekly.md with link to %s", summary_path.stem)
 
+    def _run_claude(self, prompt: str, env: dict) -> subprocess.CompletedProcess:
+        """Run Claude CLI with retry on rate limit errors.
+
+        Retries up to RATE_LIMIT_RETRIES times with exponential backoff
+        when a rate limit error is detected in stderr.
+        """
+        cmd = [
+            "claude",
+            "--print",
+            "--dangerously-skip-permissions",
+            "--mcp-config",
+            str(self._mcp_config_path),
+            "-p",
+            prompt,
+        ]
+        delay = RATE_LIMIT_INITIAL_DELAY
+        for attempt in range(RATE_LIMIT_RETRIES + 1):
+            result = subprocess.run(
+                cmd,
+                cwd=self.vault_path.parent,
+                capture_output=True,
+                text=True,
+                timeout=DEFAULT_TIMEOUT,
+                check=False,
+                env=env,
+            )
+            if result.returncode == 0:
+                return result
+            stderr_lower = result.stderr.lower()
+            if "rate limit" in stderr_lower and attempt < RATE_LIMIT_RETRIES:
+                logger.warning(
+                    "Rate limit hit, retrying in %ds (attempt %d/%d)",
+                    delay,
+                    attempt + 1,
+                    RATE_LIMIT_RETRIES,
+                )
+                time.sleep(delay)
+                delay *= 2
+                continue
+            return result
+        return result  # unreachable, satisfies type checker
+
     def process_daily(self, day: date | None = None) -> dict[str, Any]:
         """Process daily file with Claude.
 
@@ -175,23 +220,7 @@ CRITICAL OUTPUT FORMAT:
             if self.todoist_api_key:
                 env["TODOIST_API_KEY"] = self.todoist_api_key
 
-            result = subprocess.run(
-                [
-                    "claude",
-                    "--print",
-                    "--dangerously-skip-permissions",
-                    "--mcp-config",
-                    str(self._mcp_config_path),
-                    "-p",
-                    prompt,
-                ],
-                cwd=self.vault_path.parent,
-                capture_output=True,
-                text=True,
-                timeout=DEFAULT_TIMEOUT,
-                check=False,
-                env=env,
-            )
+            result = self._run_claude(prompt, env)
 
             if result.returncode != 0:
                 logger.error("Claude processing failed: %s", result.stderr)
@@ -279,23 +308,7 @@ EXECUTION:
             if self.todoist_api_key:
                 env["TODOIST_API_KEY"] = self.todoist_api_key
 
-            result = subprocess.run(
-                [
-                    "claude",
-                    "--print",
-                    "--dangerously-skip-permissions",
-                    "--mcp-config",
-                    str(self._mcp_config_path),
-                    "-p",
-                    prompt,
-                ],
-                cwd=self.vault_path.parent,
-                capture_output=True,
-                text=True,
-                timeout=DEFAULT_TIMEOUT,
-                check=False,
-                env=env,
-            )
+            result = self._run_claude(prompt, env)
 
             if result.returncode != 0:
                 logger.error("Claude execution failed: %s", result.stderr)
@@ -355,23 +368,7 @@ CRITICAL OUTPUT FORMAT:
             if self.todoist_api_key:
                 env["TODOIST_API_KEY"] = self.todoist_api_key
 
-            result = subprocess.run(
-                [
-                    "claude",
-                    "--print",
-                    "--dangerously-skip-permissions",
-                    "--mcp-config",
-                    str(self._mcp_config_path),
-                    "-p",
-                    prompt,
-                ],
-                cwd=self.vault_path.parent,
-                capture_output=True,
-                text=True,
-                timeout=DEFAULT_TIMEOUT,
-                check=False,
-                env=env,
-            )
+            result = self._run_claude(prompt, env)
 
             if result.returncode != 0:
                 logger.error("Weekly digest failed: %s", result.stderr)
